@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Portal</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+    margin: 0;
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    padding: 15px;
+}
+
+.box {
+    background: white;
+    width: 300px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+input, select {
+    width: 90%;
+    padding: 8px;
+    margin: 8px;
+}
+
+button {
+    background: #4facfe;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 95%;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Student Portal</h1>
+
+<div class="box">
+    <h3>Personal Info</h3>
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <div id="pError" class="error"></div>
+</div>
+
+<div class="box">
+    <h3>Academic Info</h3>
+    <input type="number" id="marks" placeholder="Marks">
+    <select id="year">
+        <option value="">Year</option>
+        <option>1st</option>
+        <option>2nd</option>
+    </select>
+    <div id="aError" class="error"></div>
+</div>
+
+<div class="box">
+    <button onclick="submitForm()">Submit</button>
+</div>
+
+<script>
+function submitForm() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let marks = document.getElementById("marks").value;
+    let year = document.getElementById("year").value;
+
+    document.getElementById("pError").innerHTML = "";
+    document.getElementById("aError").innerHTML = "";
+
+    if (name == "" || email == "") {
+        document.getElementById("pError").innerHTML = "Fill all personal info";
+        return;
+    }
+
+    if (marks == "" || year == "") {
+        document.getElementById("aError").innerHTML = "Fill academic info";
+        return;
+    }
+
+    alert("Submitted!");
+}
+</script>
+
+</body>
+</html>
